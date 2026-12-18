@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Trampoline Draw</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #10182e; overflow: hidden; }
+    body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    #game { width: 100%; height: 100%; }
+    canvas { display: block; touch-action: none; }
+  </style>
+  <!-- YouTube Playables SDK: must load before the game bundle. Outside YouTube the wrapper falls back to no-op. -->
+  <script src="https://www.youtube.com/game_api/v1"></script>
+  <script type="module" crossorigin src="./assets/index-sj9CqVXf.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/phaser-CYgeREmD.js">
+</head>
+<body>
+  <div id="game"></div>
+</body>
+</html>
