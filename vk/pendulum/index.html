@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+  <style>
+    #boot { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; background: inherit; color: #fff; font: 600 20px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+    #boot i { width: 48px; height: 48px; border: 5px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%; animation: boot 1s linear infinite; }
+    #boot p { margin: 0; max-width: 320px; }
+    #boot button { padding: 14px 32px; border: 0; border-radius: 14px; background: #ffc53d; color: #1a1433; font: inherit; cursor: pointer; }
+    #boot p, #boot button, .boot-failed #boot i { display: none; }
+    .boot-failed #boot p, .boot-failed #boot button { display: block; }
+    @keyframes boot { to { transform: rotate(360deg); } }
+  </style>
+  <script>(function () {
+    var failed = false;
+    function fail() {
+      if (failed || window.__booted) return;
+      failed = true;
+      document.documentElement.classList.add('boot-failed');
+      // VK keeps its own loading screen over the game until this call
+      if (window.vkBridge) window.vkBridge.send('VKWebAppInit').catch(function () {});
+    }
+    // capture: a <script> that did not load does not bubble; the SDK alone is not fatal
+    window.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t && t !== window ? t.tagName === 'SCRIPT' && t.type === 'module' || t.tagName === 'LINK' && t.rel === 'modulepreload' : true) fail();
+    }, true);
+    setTimeout(fail, 45000);
+  })();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Pendulum</title>
@@ -10,10 +35,15 @@
     </style>
     <script>window.__PORTAL__="vk";</script>
   <script src="vk-bridge.js"></script>
-    <script type="module" crossorigin src="./assets/index-CLxiRiNJ.js"></script>
+    <script type="module" crossorigin src="./assets/index-DP9Wg8hp.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/phaser-CYgeREmD.js">
   </head>
   <body>
+    <div id="boot" role="status"><i></i><p></p><button type="button" onclick="location.reload()"></button></div>
+    <script>(function () {
+      var texts = {"ru":["Игра не загрузилась. Проверьте интернет.","Повторить"],"en":["The game did not load. Check your connection.","Try again"],"es":["El juego no se cargó. Comprueba tu conexión.","Reintentar"],"pt":["O jogo não carregou. Verifique sua conexão.","Tentar de novo"],"de":["Das Spiel wurde nicht geladen. Prüfe deine Verbindung.","Erneut versuchen"],"fr":["Le jeu ne s’est pas chargé. Vérifiez votre connexion.","Réessayer"],"tr":["Oyun yüklenmedi. Bağlantını kontrol et.","Tekrar dene"]}, t = texts[new URLSearchParams(location.search).get('vk_language')] || texts.ru, b = document.getElementById('boot');
+      b.children[1].textContent = t[0]; b.children[2].textContent = t[1];
+    })();</script>
     <div id="game"></div>
   </body>
 </html>
